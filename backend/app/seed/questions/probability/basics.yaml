@@ -1,0 +1,80 @@
+templates:
+  - id: "prob-basic-fraction"
+    subtopic: "basic-probability"
+    question_type: "numeric"
+    difficulty: 1
+    tier: "both"
+    tags: ["non-calculator"]
+    prompt_template: "A bag contains ${{red}}$ red balls and ${{blue}}$ blue balls. A ball is picked at random. What is the probability of picking a red ball? Give your answer as a fraction."
+    param_schema:
+      red: { type: "int", min: 1, max: 8 }
+      blue: { type: "int", min: 1, max: 8 }
+    answer_formula: "simplify(Fraction(red, red + blue))"
+    answer_format: "fraction"
+    hint_template: "Probability = favourable outcomes ÷ total outcomes"
+    solution_template: |
+      Total balls: ${{red}} + {{blue}} = {{total}}$
+      P(red) $= \\frac{{{red}}}{{{total}}} = {{final_answer}}$
+
+  - id: "prob-basic-not"
+    subtopic: "basic-probability"
+    question_type: "numeric"
+    difficulty: 2
+    tier: "both"
+    tags: ["non-calculator"]
+    prompt_template: "The probability of it raining tomorrow is $\\frac{{{a}}}{{{b}}}$. What is the probability it does NOT rain?"
+    param_schema:
+      a: { type: "int", min: 1, max: 7 }
+      b: { type: "choice", values: [3, 4, 5, 6, 8, 10] }
+      constraints:
+        - "a < b"
+    answer_formula: "simplify(Fraction(b - a, b))"
+    answer_format: "fraction"
+    hint_template: "P(not rain) = 1 - P(rain)"
+    solution_template: |
+      P(not rain) $= 1 - \\frac{{{a}}}{{{b}}} = \\frac{{{b}} - {{a}}}{{{b}}} = {{final_answer}}$
+
+  - id: "prob-listing-outcomes"
+    subtopic: "listing-outcomes"
+    question_type: "mcq"
+    difficulty: 1
+    tier: "both"
+    tags: ["non-calculator"]
+    prompt_template: "A fair coin is tossed ${{n}}$ times. How many possible outcomes are there?"
+    param_schema:
+      n: { type: "choice", values: [2, 3, 4] }
+    answer_formula: "2 ** n"
+    answer_format: "integer"
+    distractor_config:
+      strategy: "common_mistakes"
+      distractors:
+        - formula: "2 * n"
+          label: "Multiplied instead of power"
+        - formula: "2 ** n + 1"
+          label: "Off by one"
+        - formula: "2 ** (n - 1)"
+          label: "Wrong exponent"
+    hint_template: "Each toss has 2 outcomes. Multiply the options for each toss."
+    solution_template: |
+      Each toss has 2 outcomes.
+      Total outcomes $= 2^{{n}} = {{final_answer}}$
+
+  - id: "prob-averages-mean"
+    subtopic: "averages-range"
+    question_type: "numeric"
+    difficulty: 2
+    tier: "both"
+    tags: ["calculator-allowed"]
+    prompt_template: "Find the mean of these numbers: ${{a}}, {{b}}, {{c}}, {{d}}, {{e}}$"
+    param_schema:
+      a: { type: "int", min: 2, max: 20 }
+      b: { type: "int", min: 2, max: 20 }
+      c: { type: "int", min: 2, max: 20 }
+      d: { type: "int", min: 2, max: 20 }
+      e: { type: "int", min: 2, max: 20 }
+    answer_formula: "(a + b + c + d + e) / 5"
+    answer_format: "decimal"
+    hint_template: "Mean = sum of values ÷ number of values"
+    solution_template: |
+      Sum $= {{a}} + {{b}} + {{c}} + {{d}} + {{e}} = {{total}}$
+      Mean $= {{total}} \\div 5 = {{final_answer}}$

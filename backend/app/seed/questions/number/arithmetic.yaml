@@ -1,0 +1,148 @@
+templates:
+  - id: "arith-add-integers"
+    subtopic: "add-subtract-integers"
+    question_type: "numeric"
+    difficulty: 1
+    tier: "both"
+    tags: ["mental-arithmetic"]
+    prompt_template: "Work out ${{a}} + {{b}}$"
+    param_schema:
+      a: { type: "int", min: 10, max: 99 }
+      b: { type: "int", min: 10, max: 99 }
+    answer_formula: "a + b"
+    answer_format: "integer"
+    hint_template: "Add the tens first, then the units."
+    solution_template: "${{a}} + {{b}} = {{final_answer}}$"
+
+  - id: "arith-subtract-integers"
+    subtopic: "add-subtract-integers"
+    question_type: "numeric"
+    difficulty: 1
+    tier: "both"
+    tags: ["mental-arithmetic"]
+    prompt_template: "Work out ${{a}} - {{b}}$"
+    param_schema:
+      a: { type: "int", min: 20, max: 100 }
+      b: { type: "int", min: 5, max: 50 }
+      constraints:
+        - "a > b"
+    answer_formula: "a - b"
+    answer_format: "integer"
+    hint_template: "Subtract the units first, then the tens."
+    solution_template: "${{a}} - {{b}} = {{final_answer}}$"
+
+  - id: "arith-add-negative"
+    subtopic: "add-subtract-integers"
+    question_type: "numeric"
+    difficulty: 2
+    tier: "both"
+    tags: ["mental-arithmetic"]
+    prompt_template: "Work out ${{a}} + ({{neg_b}})$"
+    param_schema:
+      a: { type: "int", min: -20, max: 20 }
+      b: { type: "int", min: 1, max: 15 }
+      neg_b: { type: "computed", formula: "-b" }
+      constraints:
+        - "a != 0"
+    answer_formula: "a + (-b)"
+    answer_format: "integer"
+    hint_template: "Adding a negative number is the same as subtracting."
+    solution_template: "${{a}} + ({{neg_b}}) = {{a}} - {{b}} = {{final_answer}}$"
+
+  - id: "arith-multiply"
+    subtopic: "multiply-divide-integers"
+    question_type: "numeric"
+    difficulty: 1
+    tier: "both"
+    tags: ["mental-arithmetic"]
+    prompt_template: "Work out ${{a}} \\times {{b}}$"
+    param_schema:
+      a: { type: "int", min: 2, max: 12 }
+      b: { type: "int", min: 2, max: 12 }
+    answer_formula: "a * b"
+    answer_format: "integer"
+    hint_template: "Use your times tables!"
+    solution_template: "${{a}} \\times {{b}} = {{final_answer}}$"
+
+  - id: "arith-divide"
+    subtopic: "multiply-divide-integers"
+    question_type: "numeric"
+    difficulty: 1
+    tier: "both"
+    tags: ["mental-arithmetic"]
+    prompt_template: "Work out ${{product}} \\div {{a}}$"
+    param_schema:
+      a: { type: "int", min: 2, max: 12 }
+      b: { type: "int", min: 2, max: 12 }
+      product: { type: "computed", formula: "a * b" }
+    answer_formula: "b"
+    answer_format: "integer"
+    hint_template: "Think about what times ${{a}}$ gives ${{product}}$."
+    solution_template: "${{product}} \\div {{a}} = {{final_answer}}$"
+
+  - id: "arith-bidmas-1"
+    subtopic: "bidmas"
+    question_type: "mcq"
+    difficulty: 2
+    tier: "both"
+    tags: ["mental-arithmetic"]
+    prompt_template: "Work out ${{a}} + {{b}} \\times {{c}}$"
+    param_schema:
+      a: { type: "int", min: 1, max: 10 }
+      b: { type: "int", min: 2, max: 6 }
+      c: { type: "int", min: 2, max: 6 }
+    answer_formula: "a + b * c"
+    answer_format: "integer"
+    distractor_config:
+      strategy: "common_mistakes"
+      distractors:
+        - formula: "(a + b) * c"
+          label: "Added first then multiplied"
+        - formula: "a * b + c"
+          label: "Wrong order"
+        - formula: "a + b * c + 1"
+          label: "Off by one"
+    hint_template: "Remember BIDMAS — Multiplication before Addition!"
+    solution_template: |
+      Using BIDMAS, do multiplication first:
+      ${{b}} \\times {{c}} = {{bc}}$
+      Then add: ${{a}} + {{bc}} = {{final_answer}}$
+
+  - id: "arith-bidmas-2"
+    subtopic: "bidmas"
+    question_type: "numeric"
+    difficulty: 3
+    tier: "both"
+    tags: ["mental-arithmetic"]
+    prompt_template: "Work out $({{a}} + {{b}}) \\times {{c}} - {{d}}$"
+    param_schema:
+      a: { type: "int", min: 2, max: 8 }
+      b: { type: "int", min: 2, max: 8 }
+      c: { type: "int", min: 2, max: 5 }
+      d: { type: "int", min: 1, max: 10 }
+      constraints:
+        - "(a + b) * c - d > 0"
+    answer_formula: "(a + b) * c - d"
+    answer_format: "integer"
+    hint_template: "Brackets first, then multiplication, then subtraction."
+    solution_template: |
+      Brackets: ${{a}} + {{b}} = {{ab_sum}}$
+      Multiply: ${{ab_sum}} \\times {{c}} = {{product}}$
+      Subtract: ${{product}} - {{d}} = {{final_answer}}$
+
+  - id: "arith-decimal-add"
+    subtopic: "decimal-operations"
+    question_type: "numeric"
+    difficulty: 2
+    tier: "both"
+    tags: ["calculator-allowed"]
+    prompt_template: "Work out ${{a_dec}} + {{b_dec}}$"
+    param_schema:
+      a: { type: "int", min: 10, max: 99 }
+      b: { type: "int", min: 10, max: 99 }
+      a_dec: { type: "computed", formula: "a / 10" }
+      b_dec: { type: "computed", formula: "b / 10" }
+    answer_formula: "(a + b) / 10"
+    answer_format: "decimal"
+    hint_template: "Line up the decimal points and add column by column."
+    solution_template: "${{a_dec}} + {{b_dec}} = {{final_answer}}$"

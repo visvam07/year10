@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git -C \"c:\\\\Users\\\\srini\\\\Documents\\\\GitHub\\\\year10\" log --oneline -20)"
+    ]
+  }
+}

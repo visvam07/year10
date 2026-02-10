@@ -1,0 +1,656 @@
+year_groups:
+  - name: "Year 10"
+    slug: "year-10"
+    key_stage: "KS4"
+    sort_order: 1
+
+domains:
+  - name: "Number"
+    slug: "number"
+    description: "Arithmetic, fractions, decimals, percentages, powers and more"
+    icon: "hash"
+    color: "#3B82F6"
+    sort_order: 1
+    year_group: "year-10"
+    topics:
+      - name: "Arithmetic & Number Operations"
+        slug: "arithmetic"
+        description: "Four operations with integers and decimals, place value, BIDMAS"
+        tier: "both"
+        sort_order: 1
+        subtopics:
+          - name: "Addition and subtraction with integers"
+            slug: "add-subtract-integers"
+            tier: "both"
+            sort_order: 1
+          - name: "Multiplication and division with integers"
+            slug: "multiply-divide-integers"
+            tier: "both"
+            sort_order: 2
+          - name: "Order of operations (BIDMAS)"
+            slug: "bidmas"
+            tier: "both"
+            sort_order: 3
+          - name: "Operations with decimals"
+            slug: "decimal-operations"
+            tier: "both"
+            sort_order: 4
+
+      - name: "Types of Numbers & Properties"
+        slug: "number-types"
+        description: "Primes, factors, multiples, HCF and LCM"
+        tier: "both"
+        sort_order: 2
+        subtopics:
+          - name: "Factors and multiples"
+            slug: "factors-multiples"
+            tier: "both"
+            sort_order: 1
+          - name: "Prime numbers and prime factorisation"
+            slug: "primes"
+            tier: "both"
+            sort_order: 2
+          - name: "HCF and LCM"
+            slug: "hcf-lcm"
+            tier: "both"
+            sort_order: 3
+
+      - name: "Powers, Roots & Standard Form"
+        slug: "powers-roots"
+        description: "Indices, square/cube roots, index laws, standard form"
+        tier: "both"
+        sort_order: 3
+        subtopics:
+          - name: "Squares, cubes and their roots"
+            slug: "squares-cubes"
+            tier: "both"
+            sort_order: 1
+          - name: "Index laws"
+            slug: "index-laws"
+            tier: "both"
+            sort_order: 2
+          - name: "Standard form"
+            slug: "standard-form"
+            tier: "both"
+            sort_order: 3
+
+      - name: "Fractions"
+        slug: "fractions"
+        description: "Operations with fractions, simplifying, converting"
+        tier: "both"
+        sort_order: 4
+        subtopics:
+          - name: "Simplifying fractions"
+            slug: "simplifying-fractions"
+            tier: "both"
+            sort_order: 1
+          - name: "Adding and subtracting fractions"
+            slug: "add-subtract-fractions"
+            tier: "both"
+            sort_order: 2
+          - name: "Multiplying and dividing fractions"
+            slug: "multiply-divide-fractions"
+            tier: "both"
+            sort_order: 3
+          - name: "Mixed numbers and improper fractions"
+            slug: "mixed-numbers"
+            tier: "both"
+            sort_order: 4
+
+      - name: "Decimals & Percentages"
+        slug: "decimals-percentages"
+        description: "Conversions, percentage calculations, increase and decrease"
+        tier: "both"
+        sort_order: 5
+        subtopics:
+          - name: "Converting between decimals and percentages"
+            slug: "decimal-percent-convert"
+            tier: "both"
+            sort_order: 1
+          - name: "Percentage of an amount"
+            slug: "percentage-of-amount"
+            tier: "both"
+            sort_order: 2
+          - name: "Percentage increase and decrease"
+            slug: "percentage-change"
+            tier: "both"
+            sort_order: 3
+          - name: "Reverse percentages"
+            slug: "reverse-percentages"
+            tier: "both"
+            sort_order: 4
+
+      - name: "Fractions, Decimals & Percentages Conversion"
+        slug: "fdp-conversion"
+        description: "Converting between fractions, decimals and percentages"
+        tier: "both"
+        sort_order: 6
+        subtopics:
+          - name: "FDP conversions"
+            slug: "fdp-conversions"
+            tier: "both"
+            sort_order: 1
+          - name: "Recurring decimals to fractions"
+            slug: "recurring-decimals"
+            tier: "higher"
+            sort_order: 2
+
+      - name: "Percentages in Growth & Finance"
+        slug: "growth-finance"
+        description: "Simple and compound interest, growth and decay"
+        tier: "both"
+        sort_order: 7
+        subtopics:
+          - name: "Simple interest"
+            slug: "simple-interest"
+            tier: "both"
+            sort_order: 1
+          - name: "Compound interest and growth"
+            slug: "compound-interest"
+            tier: "both"
+            sort_order: 2
+
+      - name: "Rounding & Estimation"
+        slug: "rounding-estimation"
+        description: "Rounding, significant figures, estimation, error intervals"
+        tier: "both"
+        sort_order: 8
+        subtopics:
+          - name: "Rounding to decimal places and significant figures"
+            slug: "rounding"
+            tier: "both"
+            sort_order: 1
+          - name: "Estimation"
+            slug: "estimation"
+            tier: "both"
+            sort_order: 2
+          - name: "Upper and lower bounds"
+            slug: "bounds"
+            tier: "higher"
+            sort_order: 3
+
+      - name: "Surds"
+        slug: "surds"
+        description: "Simplifying surds, rationalising denominators"
+        tier: "higher"
+        sort_order: 9
+        subtopics:
+          - name: "Simplifying surds"
+            slug: "simplifying-surds"
+            tier: "higher"
+            sort_order: 1
+          - name: "Rationalising denominators"
+            slug: "rationalising-denominators"
+            tier: "higher"
+            sort_order: 2
+
+  - name: "Algebra"
+    slug: "algebra"
+    description: "Expressions, equations, graphs, sequences and proofs"
+    icon: "variable"
+    color: "#8B5CF6"
+    sort_order: 2
+    year_group: "year-10"
+    topics:
+      - name: "Algebra Basics"
+        slug: "algebra-basics"
+        description: "Notation, expressions, substitution, simplifying"
+        tier: "both"
+        sort_order: 1
+        subtopics:
+          - name: "Algebraic notation and expressions"
+            slug: "algebraic-notation"
+            tier: "both"
+            sort_order: 1
+          - name: "Substitution"
+            slug: "substitution"
+            tier: "both"
+            sort_order: 2
+          - name: "Collecting like terms"
+            slug: "collecting-like-terms"
+            tier: "both"
+            sort_order: 3
+
+      - name: "Expanding & Factorising"
+        slug: "expanding-factorising"
+        description: "Expanding brackets, factorising expressions"
+        tier: "both"
+        sort_order: 2
+        subtopics:
+          - name: "Expanding single brackets"
+            slug: "expand-single"
+            tier: "both"
+            sort_order: 1
+          - name: "Expanding double brackets"
+            slug: "expand-double"
+            tier: "both"
+            sort_order: 2
+          - name: "Factorising linear expressions"
+            slug: "factorise-linear"
+            tier: "both"
+            sort_order: 3
+          - name: "Factorising quadratics"
+            slug: "factorise-quadratic"
+            tier: "both"
+            sort_order: 4
+          - name: "Difference of two squares"
+            slug: "difference-two-squares"
+            tier: "higher"
+            sort_order: 5
+
+      - name: "Linear Equations"
+        slug: "linear-equations"
+        description: "Solving equations with one unknown"
+        tier: "both"
+        sort_order: 3
+        subtopics:
+          - name: "One-step equations"
+            slug: "one-step-equations"
+            tier: "both"
+            sort_order: 1
+          - name: "Two-step equations"
+            slug: "two-step-equations"
+            tier: "both"
+            sort_order: 2
+          - name: "Equations with brackets"
+            slug: "equations-with-brackets"
+            tier: "both"
+            sort_order: 3
+          - name: "Equations with fractions"
+            slug: "equations-with-fractions"
+            tier: "both"
+            sort_order: 4
+
+      - name: "Rearranging Formulae"
+        slug: "rearranging-formulae"
+        description: "Changing the subject of an equation"
+        tier: "both"
+        sort_order: 4
+        subtopics:
+          - name: "Simple rearrangement"
+            slug: "simple-rearrange"
+            tier: "both"
+            sort_order: 1
+          - name: "Rearranging with fractions and roots"
+            slug: "complex-rearrange"
+            tier: "higher"
+            sort_order: 2
+
+      - name: "Inequalities"
+        slug: "inequalities"
+        description: "Solving and representing linear inequalities"
+        tier: "both"
+        sort_order: 5
+        subtopics:
+          - name: "Solving linear inequalities"
+            slug: "solve-inequalities"
+            tier: "both"
+            sort_order: 1
+
+      - name: "Sequences"
+        slug: "sequences"
+        description: "Arithmetic sequences, nth term"
+        tier: "both"
+        sort_order: 6
+        subtopics:
+          - name: "Term-to-term rules"
+            slug: "term-to-term"
+            tier: "both"
+            sort_order: 1
+          - name: "nth term of linear sequences"
+            slug: "nth-term-linear"
+            tier: "both"
+            sort_order: 2
+          - name: "nth term of quadratic sequences"
+            slug: "nth-term-quadratic"
+            tier: "higher"
+            sort_order: 3
+
+      - name: "Linear Graphs"
+        slug: "linear-graphs"
+        description: "y = mx + c, gradients, intercepts"
+        tier: "both"
+        sort_order: 7
+        subtopics:
+          - name: "Plotting linear graphs"
+            slug: "plotting-linear"
+            tier: "both"
+            sort_order: 1
+          - name: "Gradient and y-intercept"
+            slug: "gradient-intercept"
+            tier: "both"
+            sort_order: 2
+          - name: "Equation of a line from a graph"
+            slug: "equation-from-graph"
+            tier: "both"
+            sort_order: 3
+
+      - name: "Quadratic Equations"
+        slug: "quadratic-equations"
+        description: "Solving quadratics by factorising, formula, completing the square"
+        tier: "both"
+        sort_order: 8
+        subtopics:
+          - name: "Solving by factorising"
+            slug: "solve-factorise"
+            tier: "both"
+            sort_order: 1
+          - name: "Quadratic formula"
+            slug: "quadratic-formula"
+            tier: "higher"
+            sort_order: 2
+          - name: "Completing the square"
+            slug: "completing-square"
+            tier: "higher"
+            sort_order: 3
+
+      - name: "Simultaneous Equations"
+        slug: "simultaneous-equations"
+        description: "Solving pairs of linear equations"
+        tier: "both"
+        sort_order: 9
+        subtopics:
+          - name: "Solving by elimination"
+            slug: "solve-elimination"
+            tier: "both"
+            sort_order: 1
+          - name: "Solving by substitution"
+            slug: "solve-substitution"
+            tier: "both"
+            sort_order: 2
+
+  - name: "Ratio, Proportion & Rates"
+    slug: "ratio"
+    description: "Ratios, proportions, rates of change and compound measures"
+    icon: "scale"
+    color: "#F59E0B"
+    sort_order: 3
+    year_group: "year-10"
+    topics:
+      - name: "Ratio Basics"
+        slug: "ratio-basics"
+        description: "Simplifying ratios, dividing in a ratio"
+        tier: "both"
+        sort_order: 1
+        subtopics:
+          - name: "Simplifying ratios"
+            slug: "simplify-ratios"
+            tier: "both"
+            sort_order: 1
+          - name: "Dividing in a given ratio"
+            slug: "divide-ratio"
+            tier: "both"
+            sort_order: 2
+
+      - name: "Proportion Problems"
+        slug: "proportion"
+        description: "Direct and inverse proportion"
+        tier: "both"
+        sort_order: 2
+        subtopics:
+          - name: "Direct proportion"
+            slug: "direct-proportion"
+            tier: "both"
+            sort_order: 1
+          - name: "Inverse proportion"
+            slug: "inverse-proportion"
+            tier: "both"
+            sort_order: 2
+          - name: "Proportion with powers"
+            slug: "proportion-powers"
+            tier: "higher"
+            sort_order: 3
+
+      - name: "Compound Units & Rates"
+        slug: "compound-units"
+        description: "Speed, density, pressure, unit conversions"
+        tier: "both"
+        sort_order: 3
+        subtopics:
+          - name: "Speed, distance, time"
+            slug: "speed-distance-time"
+            tier: "both"
+            sort_order: 1
+          - name: "Density, mass, volume"
+            slug: "density-mass-volume"
+            tier: "both"
+            sort_order: 2
+          - name: "Unit conversions"
+            slug: "unit-conversions"
+            tier: "both"
+            sort_order: 3
+
+      - name: "Best Value Problems"
+        slug: "best-value"
+        description: "Comparing prices and quantities"
+        tier: "both"
+        sort_order: 4
+        subtopics:
+          - name: "Best buy calculations"
+            slug: "best-buy"
+            tier: "both"
+            sort_order: 1
+
+  - name: "Geometry & Measures"
+    slug: "geometry"
+    description: "Shapes, angles, area, volume, transformations and trigonometry"
+    icon: "triangle"
+    color: "#10B981"
+    sort_order: 4
+    year_group: "year-10"
+    topics:
+      - name: "Angles"
+        slug: "angles"
+        description: "Angle facts, parallel lines, polygons"
+        tier: "both"
+        sort_order: 1
+        subtopics:
+          - name: "Angle facts and parallel lines"
+            slug: "angle-facts"
+            tier: "both"
+            sort_order: 1
+          - name: "Angles in polygons"
+            slug: "polygon-angles"
+            tier: "both"
+            sort_order: 2
+
+      - name: "Perimeter & Area"
+        slug: "perimeter-area"
+        description: "Perimeters and areas of 2D shapes"
+        tier: "both"
+        sort_order: 2
+        subtopics:
+          - name: "Perimeter of shapes"
+            slug: "perimeter"
+            tier: "both"
+            sort_order: 1
+          - name: "Area of triangles and quadrilaterals"
+            slug: "area-shapes"
+            tier: "both"
+            sort_order: 2
+          - name: "Area and circumference of circles"
+            slug: "circles"
+            tier: "both"
+            sort_order: 3
+          - name: "Arc length and sector area"
+            slug: "arcs-sectors"
+            tier: "both"
+            sort_order: 4
+
+      - name: "3D Volume & Surface Area"
+        slug: "volume-surface-area"
+        description: "Volume and surface area of prisms, cylinders and more"
+        tier: "both"
+        sort_order: 3
+        subtopics:
+          - name: "Volume of prisms and cylinders"
+            slug: "volume-prisms"
+            tier: "both"
+            sort_order: 1
+          - name: "Surface area"
+            slug: "surface-area"
+            tier: "both"
+            sort_order: 2
+          - name: "Volume of cones, pyramids, spheres"
+            slug: "volume-advanced"
+            tier: "higher"
+            sort_order: 3
+
+      - name: "Transformations"
+        slug: "transformations"
+        description: "Reflections, rotations, translations, enlargements"
+        tier: "both"
+        sort_order: 4
+        subtopics:
+          - name: "Reflections and rotations"
+            slug: "reflections-rotations"
+            tier: "both"
+            sort_order: 1
+          - name: "Translations"
+            slug: "translations"
+            tier: "both"
+            sort_order: 2
+          - name: "Enlargements"
+            slug: "enlargements"
+            tier: "both"
+            sort_order: 3
+
+      - name: "Pythagoras' Theorem"
+        slug: "pythagoras"
+        description: "Finding missing sides in right-angled triangles"
+        tier: "both"
+        sort_order: 5
+        subtopics:
+          - name: "Finding the hypotenuse"
+            slug: "find-hypotenuse"
+            tier: "both"
+            sort_order: 1
+          - name: "Finding a shorter side"
+            slug: "find-shorter-side"
+            tier: "both"
+            sort_order: 2
+
+      - name: "Trigonometry"
+        slug: "trigonometry"
+        description: "Sine, cosine and tangent in right-angled triangles"
+        tier: "both"
+        sort_order: 6
+        subtopics:
+          - name: "Finding missing sides using trig"
+            slug: "trig-sides"
+            tier: "both"
+            sort_order: 1
+          - name: "Finding missing angles using trig"
+            slug: "trig-angles"
+            tier: "both"
+            sort_order: 2
+          - name: "Sine and Cosine Rule"
+            slug: "sine-cosine-rule"
+            tier: "higher"
+            sort_order: 3
+
+      - name: "Congruence & Similarity"
+        slug: "congruence-similarity"
+        description: "Congruent shapes, similar figures, scale factors"
+        tier: "both"
+        sort_order: 7
+        subtopics:
+          - name: "Congruent triangles"
+            slug: "congruent-triangles"
+            tier: "both"
+            sort_order: 1
+          - name: "Similar shapes and scale factors"
+            slug: "similar-shapes"
+            tier: "both"
+            sort_order: 2
+
+      - name: "Circle Theorems"
+        slug: "circle-theorems"
+        description: "Angle properties of circles"
+        tier: "higher"
+        sort_order: 8
+        subtopics:
+          - name: "Circle theorem problems"
+            slug: "circle-theorem-problems"
+            tier: "higher"
+            sort_order: 1
+
+  - name: "Probability & Statistics"
+    slug: "probability"
+    description: "Probability, data handling, statistical diagrams"
+    icon: "bar-chart"
+    color: "#EF4444"
+    sort_order: 5
+    year_group: "year-10"
+    topics:
+      - name: "Probability Basics"
+        slug: "probability-basics"
+        description: "Calculating probabilities, sample spaces"
+        tier: "both"
+        sort_order: 1
+        subtopics:
+          - name: "Basic probability calculations"
+            slug: "basic-probability"
+            tier: "both"
+            sort_order: 1
+          - name: "Listing outcomes"
+            slug: "listing-outcomes"
+            tier: "both"
+            sort_order: 2
+
+      - name: "Probability Diagrams"
+        slug: "probability-diagrams"
+        description: "Two-way tables, Venn diagrams, tree diagrams"
+        tier: "both"
+        sort_order: 2
+        subtopics:
+          - name: "Two-way tables and Venn diagrams"
+            slug: "two-way-venn"
+            tier: "both"
+            sort_order: 1
+          - name: "Tree diagrams"
+            slug: "tree-diagrams"
+            tier: "both"
+            sort_order: 2
+          - name: "Conditional probability"
+            slug: "conditional-probability"
+            tier: "higher"
+            sort_order: 3
+
+      - name: "Descriptive Statistics"
+        slug: "descriptive-stats"
+        description: "Mean, median, mode, range from data"
+        tier: "both"
+        sort_order: 3
+        subtopics:
+          - name: "Mean, median, mode and range"
+            slug: "averages-range"
+            tier: "both"
+            sort_order: 1
+          - name: "Averages from frequency tables"
+            slug: "averages-frequency"
+            tier: "both"
+            sort_order: 2
+
+      - name: "Statistical Diagrams"
+        slug: "statistical-diagrams"
+        description: "Charts, scatter graphs, histograms"
+        tier: "both"
+        sort_order: 4
+        subtopics:
+          - name: "Bar charts and pie charts"
+            slug: "bar-pie-charts"
+            tier: "both"
+            sort_order: 1
+          - name: "Scatter graphs and correlation"
+            slug: "scatter-graphs"
+            tier: "both"
+            sort_order: 2
+          - name: "Histograms"
+            slug: "histograms"
+            tier: "higher"
+            sort_order: 3
+          - name: "Cumulative frequency and box plots"
+            slug: "cumulative-frequency"
+            tier: "higher"
+            sort_order: 4

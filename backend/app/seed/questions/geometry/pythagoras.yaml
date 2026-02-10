@@ -1,0 +1,67 @@
+templates:
+  - id: "pythag-find-hypotenuse"
+    subtopic: "find-hypotenuse"
+    question_type: "numeric"
+    difficulty: 2
+    tier: "both"
+    tags: ["calculator-allowed"]
+    prompt_template: "A right-angled triangle has shorter sides of length ${{a}}$ cm and ${{b}}$ cm. Find the length of the hypotenuse. Give your answer to 1 decimal place."
+    param_schema:
+      a: { type: "int", min: 3, max: 12 }
+      b: { type: "int", min: 3, max: 12 }
+      constraints:
+        - "a != b"
+    answer_formula: "round(sqrt(a**2 + b**2), 1)"
+    answer_format: "decimal"
+    hint_template: "Use Pythagoras: $c^2 = a^2 + b^2$"
+    solution_template: |
+      $c^2 = {{a}}^2 + {{b}}^2 = {{a_sq}} + {{b_sq}} = {{c_sq}}$
+      $c = \\sqrt{{{c_sq}}} = {{final_answer}}$ cm
+
+  - id: "pythag-find-hypotenuse-exact"
+    subtopic: "find-hypotenuse"
+    question_type: "mcq"
+    difficulty: 1
+    tier: "both"
+    tags: ["non-calculator"]
+    prompt_template: "A right-angled triangle has sides ${{a}}$ cm and ${{b}}$ cm. What is the hypotenuse?"
+    param_schema:
+      triple_idx: { type: "choice", values: [0, 1, 2, 3] }
+      a: { type: "computed", formula: "[3, 5, 8, 6][triple_idx]" }
+      b: { type: "computed", formula: "[4, 12, 15, 8][triple_idx]" }
+      c: { type: "computed", formula: "[5, 13, 17, 10][triple_idx]" }
+    answer_formula: "c"
+    answer_format: "integer"
+    distractor_config:
+      strategy: "common_mistakes"
+      distractors:
+        - formula: "a + b"
+          label: "Added the sides"
+        - formula: "c + 1"
+          label: "Off by one"
+        - formula: "c - 1"
+          label: "Off by one"
+    hint_template: "Use the Pythagorean theorem: $a^2 + b^2 = c^2$"
+    solution_template: |
+      $c^2 = {{a}}^2 + {{b}}^2 = {{a_sq}} + {{b_sq}} = {{c_sq}}$
+      $c = \\sqrt{{{c_sq}}} = {{final_answer}}$ cm
+
+  - id: "pythag-find-shorter-side"
+    subtopic: "find-shorter-side"
+    question_type: "numeric"
+    difficulty: 3
+    tier: "both"
+    tags: ["calculator-allowed"]
+    prompt_template: "A right-angled triangle has a hypotenuse of ${{c}}$ cm and one other side of ${{a}}$ cm. Find the missing side. Give your answer to 1 decimal place."
+    param_schema:
+      a: { type: "int", min: 3, max: 10 }
+      b: { type: "int", min: 4, max: 12 }
+      c: { type: "computed", formula: "round(sqrt(a**2 + b**2), 1)" }
+      constraints:
+        - "a < b"
+    answer_formula: "round(sqrt(c**2 - a**2), 1)"
+    answer_format: "decimal"
+    hint_template: "Rearrange Pythagoras: $b^2 = c^2 - a^2$"
+    solution_template: |
+      $b^2 = c^2 - a^2 = {{c}}^2 - {{a}}^2 = {{c_sq}} - {{a_sq}} = {{b_sq}}$
+      $b = \\sqrt{{{b_sq}}} = {{final_answer}}$ cm

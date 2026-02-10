@@ -1,0 +1,84 @@
+templates:
+  - id: "percent-of-amount"
+    subtopic: "percentage-of-amount"
+    question_type: "numeric"
+    difficulty: 1
+    tier: "both"
+    tags: ["mental-arithmetic"]
+    prompt_template: "Work out ${{p}}$% of ${{amount}}$"
+    param_schema:
+      p: { type: "choice", values: [10, 20, 25, 50, 75] }
+      amount: { type: "choice", values: [40, 60, 80, 100, 120, 160, 200, 240, 300, 400, 500] }
+    answer_formula: "p * amount / 100"
+    answer_format: "integer"
+    hint_template: "Find $10$% first by dividing by $10$, then scale up."
+    solution_template: |
+      ${{p}}$% of ${{amount}} = \\frac{{{p}}}{100} \\times {{amount}} = {{final_answer}}$
+
+  - id: "percent-of-amount-harder"
+    subtopic: "percentage-of-amount"
+    question_type: "numeric"
+    difficulty: 2
+    tier: "both"
+    tags: ["calculator-allowed"]
+    prompt_template: "Work out ${{p}}$% of ${{amount}}$"
+    param_schema:
+      p: { type: "choice", values: [15, 30, 35, 45, 65, 85] }
+      amount: { type: "choice", values: [60, 80, 120, 140, 200, 240, 300, 400, 500] }
+    answer_formula: "p * amount / 100"
+    answer_format: "decimal"
+    hint_template: "Break it down: find $10$% and $5$% separately, then combine."
+    solution_template: |
+      ${{p}}$% of ${{amount}} = \\frac{{{p}}}{100} \\times {{amount}} = {{final_answer}}$
+
+  - id: "percent-increase"
+    subtopic: "percentage-change"
+    question_type: "numeric"
+    difficulty: 2
+    tier: "both"
+    tags: ["calculator-allowed"]
+    prompt_template: "Increase ${{amount}}$ by ${{p}}$%."
+    param_schema:
+      p: { type: "choice", values: [10, 15, 20, 25, 30, 50] }
+      amount: { type: "choice", values: [40, 60, 80, 100, 120, 150, 200, 240, 300] }
+    answer_formula: "amount * (100 + p) / 100"
+    answer_format: "decimal"
+    hint_template: "Find ${{p}}$% of ${{amount}}$, then add it on. Or use the multiplier ${{multiplier}}$."
+    solution_template: |
+      ${{p}}$% of ${{amount}} = {{increase}}$
+      ${{amount}} + {{increase}} = {{final_answer}}$
+      Or: ${{amount}} \\times {{multiplier}} = {{final_answer}}$
+
+  - id: "percent-decrease"
+    subtopic: "percentage-change"
+    question_type: "numeric"
+    difficulty: 2
+    tier: "both"
+    tags: ["calculator-allowed"]
+    prompt_template: "Decrease ${{amount}}$ by ${{p}}$%."
+    param_schema:
+      p: { type: "choice", values: [10, 15, 20, 25, 30, 40, 50] }
+      amount: { type: "choice", values: [60, 80, 100, 120, 150, 200, 250, 300, 400] }
+    answer_formula: "amount * (100 - p) / 100"
+    answer_format: "decimal"
+    hint_template: "Find ${{p}}$% of ${{amount}}$, then subtract it."
+    solution_template: |
+      ${{p}}$% of ${{amount}} = {{decrease}}$
+      ${{amount}} - {{decrease}} = {{final_answer}}$
+
+  - id: "simple-interest"
+    subtopic: "simple-interest"
+    question_type: "numeric"
+    difficulty: 3
+    tier: "both"
+    tags: ["calculator-allowed", "financial"]
+    prompt_template: "£${{principal}}$ is invested at ${{rate}}$% simple interest per year. How much interest is earned after ${{years}}$ years?"
+    param_schema:
+      principal: { type: "choice", values: [100, 200, 300, 500, 1000, 1500, 2000] }
+      rate: { type: "choice", values: [2, 3, 4, 5, 8, 10] }
+      years: { type: "int", min: 2, max: 5 }
+    answer_formula: "principal * rate * years / 100"
+    answer_format: "decimal"
+    hint_template: "Simple interest = Principal × Rate × Time ÷ 100"
+    solution_template: |
+      Interest $= \\frac{{{principal}} \\times {{rate}} \\times {{years}}}{100} = £{{final_answer}}$

@@ -1,0 +1,20 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+@theme {
+  --color-primary: #3B82F6;
+  --color-primary-dark: #2563EB;
+  --color-secondary: #8B5CF6;
+  --color-success: #10B981;
+  --color-warning: #F59E0B;
+  --color-danger: #EF4444;
+  --color-number: #3B82F6;
+  --color-algebra: #8B5CF6;
+  --color-ratio: #F59E0B;
+  --color-geometry: #10B981;
+  --color-probability: #EF4444;
+}
+
+body {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+}

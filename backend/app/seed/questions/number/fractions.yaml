@@ -1,0 +1,141 @@
+templates:
+  - id: "fractions-add-same-denom"
+    subtopic: "add-subtract-fractions"
+    question_type: "mcq"
+    difficulty: 1
+    tier: "both"
+    tags: ["non-calculator"]
+    prompt_template: "Work out $\\frac{{{a}}}{{{b}}} + \\frac{{{c}}}{{{b}}}$"
+    param_schema:
+      a: { type: "int", min: 1, max: 5 }
+      c: { type: "int", min: 1, max: 5 }
+      b: { type: "choice", values: [3, 4, 5, 6, 7, 8] }
+      constraints:
+        - "a < b"
+        - "c < b"
+        - "a + c <= b + 2"
+    answer_formula: "simplify(Fraction(a + c, b))"
+    answer_format: "fraction"
+    distractor_config:
+      strategy: "common_mistakes"
+      distractors:
+        - formula: "Fraction(a + c, b * 2)"
+          label: "Added denominators too"
+        - formula: "Fraction(a * c, b)"
+          label: "Multiplied numerators"
+        - formula: "Fraction(a + c + 1, b)"
+          label: "Off by one"
+    hint_template: "The denominators are the same, so just add the numerators."
+    solution_template: |
+      Since both fractions have the same denominator (${{b}}$):
+      $\\frac{{{a}}}{{{b}}} + \\frac{{{c}}}{{{b}}} = \\frac{{{a}} + {{c}}}{{{b}}} = {{final_answer}}$
+
+  - id: "fractions-add-diff-denom"
+    subtopic: "add-subtract-fractions"
+    question_type: "numeric"
+    difficulty: 2
+    tier: "both"
+    tags: ["non-calculator"]
+    prompt_template: "Work out $\\frac{{{a}}}{{{b}}} + \\frac{{{c}}}{{{d}}}$. Give your answer as a fraction in simplest form."
+    param_schema:
+      a: { type: "int", min: 1, max: 5 }
+      b: { type: "choice", values: [2, 3, 4, 5, 6] }
+      c: { type: "int", min: 1, max: 5 }
+      d: { type: "choice", values: [2, 3, 4, 5, 6] }
+      constraints:
+        - "a < b"
+        - "c < d"
+        - "b != d"
+    answer_formula: "simplify(Fraction(a, b) + Fraction(c, d))"
+    answer_format: "fraction"
+    hint_template: "Find a common denominator for ${{b}}$ and ${{d}}$."
+    solution_template: |
+      Find the LCM of ${{b}}$ and ${{d}}$: ${{lcm_bd}}$
+      $\\frac{{{a}}}{{{b}}} = \\frac{{{a_scaled}}}{{{lcm_bd}}}$
+      $\\frac{{{c}}}{{{d}}} = \\frac{{{c_scaled}}}{{{lcm_bd}}}$
+      $\\frac{{{a_scaled}}}{{{lcm_bd}}} + \\frac{{{c_scaled}}}{{{lcm_bd}}} = \\frac{{{num_sum}}}{{{lcm_bd}}} = {{final_answer}}$
+
+  - id: "fractions-simplify"
+    subtopic: "simplifying-fractions"
+    question_type: "numeric"
+    difficulty: 1
+    tier: "both"
+    tags: ["non-calculator"]
+    prompt_template: "Simplify $\\frac{{{num}}}{{{den}}}$"
+    param_schema:
+      a: { type: "int", min: 1, max: 6 }
+      b: { type: "choice", values: [2, 3, 4, 5, 6, 7, 8] }
+      k: { type: "choice", values: [2, 3, 4, 5] }
+      num: { type: "computed", formula: "a * k" }
+      den: { type: "computed", formula: "b * k" }
+      constraints:
+        - "a < b"
+    answer_formula: "simplify(Fraction(a, b))"
+    answer_format: "fraction"
+    hint_template: "Find the highest common factor of ${{num}}$ and ${{den}}$."
+    solution_template: |
+      HCF of ${{num}}$ and ${{den}}$ is ${{k}}$.
+      $\\frac{{{num}}}{{{den}}} = \\frac{{{num}} \\div {{k}}}{{{den}} \\div {{k}}} = {{final_answer}}$
+
+  - id: "fractions-multiply"
+    subtopic: "multiply-divide-fractions"
+    question_type: "numeric"
+    difficulty: 2
+    tier: "both"
+    tags: ["non-calculator"]
+    prompt_template: "Work out $\\frac{{{a}}}{{{b}}} \\times \\frac{{{c}}}{{{d}}}$. Give your answer in simplest form."
+    param_schema:
+      a: { type: "int", min: 1, max: 5 }
+      b: { type: "choice", values: [2, 3, 4, 5, 6] }
+      c: { type: "int", min: 1, max: 5 }
+      d: { type: "choice", values: [2, 3, 4, 5, 6] }
+      constraints:
+        - "a < b"
+        - "c < d"
+    answer_formula: "simplify(Fraction(a * c, b * d))"
+    answer_format: "fraction"
+    hint_template: "Multiply the numerators together and the denominators together."
+    solution_template: |
+      $\\frac{{{a}}}{{{b}}} \\times \\frac{{{c}}}{{{d}}} = \\frac{{{a}} \\times {{c}}}{{{b}} \\times {{d}}} = {{final_answer}}$
+
+  - id: "fractions-divide"
+    subtopic: "multiply-divide-fractions"
+    question_type: "numeric"
+    difficulty: 3
+    tier: "both"
+    tags: ["non-calculator"]
+    prompt_template: "Work out $\\frac{{{a}}}{{{b}}} \\div \\frac{{{c}}}{{{d}}}$. Give your answer in simplest form."
+    param_schema:
+      a: { type: "int", min: 1, max: 5 }
+      b: { type: "choice", values: [2, 3, 4, 5, 6] }
+      c: { type: "int", min: 1, max: 5 }
+      d: { type: "choice", values: [2, 3, 4, 5, 6] }
+      constraints:
+        - "a < b"
+        - "c < d"
+    answer_formula: "simplify(Fraction(a * d, b * c))"
+    answer_format: "fraction"
+    hint_template: "To divide by a fraction, flip it and multiply!"
+    solution_template: |
+      Keep, change, flip:
+      $\\frac{{{a}}}{{{b}}} \\div \\frac{{{c}}}{{{d}}} = \\frac{{{a}}}{{{b}}} \\times \\frac{{{d}}}{{{c}}} = {{final_answer}}$
+
+  - id: "fractions-mixed-to-improper"
+    subtopic: "mixed-numbers"
+    question_type: "numeric"
+    difficulty: 1
+    tier: "both"
+    tags: ["non-calculator"]
+    prompt_template: "Convert ${{whole}}\\frac{{{a}}}{{{b}}}$ to an improper fraction."
+    param_schema:
+      whole: { type: "int", min: 1, max: 5 }
+      a: { type: "int", min: 1, max: 6 }
+      b: { type: "choice", values: [2, 3, 4, 5, 6, 7, 8] }
+      constraints:
+        - "a < b"
+    answer_formula: "Fraction(whole * b + a, b)"
+    answer_format: "fraction"
+    hint_template: "Multiply the whole number by the denominator, then add the numerator."
+    solution_template: |
+      ${{whole}} \\times {{b}} + {{a}} = {{num}}$
+      So ${{whole}}\\frac{{{a}}}{{{b}}} = \\frac{{{num}}}{{{b}}}$

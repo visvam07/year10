@@ -1,0 +1,75 @@
+templates:
+  - id: "ratio-simplify"
+    subtopic: "simplify-ratios"
+    question_type: "numeric"
+    difficulty: 1
+    tier: "both"
+    tags: ["mental-arithmetic"]
+    prompt_template: "Simplify the ratio ${{a_scaled}} : {{b_scaled}}$"
+    param_schema:
+      a: { type: "int", min: 1, max: 6 }
+      b: { type: "int", min: 1, max: 6 }
+      k: { type: "choice", values: [2, 3, 4, 5, 6] }
+      a_scaled: { type: "computed", formula: "a * k" }
+      b_scaled: { type: "computed", formula: "b * k" }
+      constraints:
+        - "a != b"
+    answer_formula: "str(a) + ':' + str(b)"
+    answer_format: "string"
+    hint_template: "Find the HCF of ${{a_scaled}}$ and ${{b_scaled}}$, then divide both."
+    solution_template: |
+      HCF of ${{a_scaled}}$ and ${{b_scaled}}$ is ${{k}}$
+      ${{a_scaled}} \\div {{k}} = {{a}}$
+      ${{b_scaled}} \\div {{k}} = {{b}}$
+      Simplified ratio: ${{a}} : {{b}}$
+
+  - id: "ratio-divide-quantity"
+    subtopic: "divide-ratio"
+    question_type: "numeric"
+    difficulty: 2
+    tier: "both"
+    tags: ["problem-solving"]
+    prompt_template: "Share £${{total}}$ in the ratio ${{a}} : {{b}}$. What is the larger share?"
+    param_schema:
+      a: { type: "int", min: 1, max: 5 }
+      b: { type: "int", min: 2, max: 7 }
+      per_part: { type: "choice", values: [5, 10, 15, 20, 25, 30] }
+      total: { type: "computed", formula: "(a + b) * per_part" }
+      constraints:
+        - "a < b"
+    answer_formula: "b * per_part"
+    answer_format: "integer"
+    hint_template: "Find the total number of parts (${{a}} + {{b}}$), then find the value of one part."
+    solution_template: |
+      Total parts: ${{a}} + {{b}} = {{total_parts}}$
+      One part: ${{total}} \\div {{total_parts}} = £{{per_part}}$
+      Larger share: ${{b}} \\times {{per_part}} = £{{final_answer}}$
+
+  - id: "ratio-divide-quantity-mcq"
+    subtopic: "divide-ratio"
+    question_type: "mcq"
+    difficulty: 1
+    tier: "both"
+    tags: ["problem-solving"]
+    prompt_template: "Share ${{total}}$ sweets in the ratio ${{a}} : {{b}}$. How many does the first person get?"
+    param_schema:
+      a: { type: "int", min: 1, max: 4 }
+      b: { type: "int", min: 1, max: 5 }
+      per_part: { type: "choice", values: [3, 4, 5, 6, 8, 10] }
+      total: { type: "computed", formula: "(a + b) * per_part" }
+    answer_formula: "a * per_part"
+    answer_format: "integer"
+    distractor_config:
+      strategy: "common_mistakes"
+      distractors:
+        - formula: "b * per_part"
+          label: "Gave the second share instead"
+        - formula: "total // 2"
+          label: "Split in half"
+        - formula: "a * per_part + 1"
+          label: "Off by one"
+    hint_template: "There are ${{a}} + {{b}}$ parts in total."
+    solution_template: |
+      Total parts: ${{a}} + {{b}} = {{total_parts}}$
+      One part: ${{total}} \\div {{total_parts}} = {{per_part}}$
+      First person: ${{a}} \\times {{per_part}} = {{final_answer}}$

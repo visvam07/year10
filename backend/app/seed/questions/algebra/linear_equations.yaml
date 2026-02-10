@@ -1,0 +1,150 @@
+templates:
+  - id: "linear-eq-one-step-add"
+    subtopic: "one-step-equations"
+    question_type: "numeric"
+    difficulty: 1
+    tier: "both"
+    tags: ["algebraic-reasoning"]
+    prompt_template: "Solve $x + {{b}} = {{target}}$"
+    param_schema:
+      x_answer: { type: "int", min: 1, max: 20 }
+      b: { type: "int", min: 1, max: 15 }
+      target: { type: "computed", formula: "x_answer + b" }
+    answer_formula: "x_answer"
+    answer_format: "integer"
+    hint_template: "Subtract ${{b}}$ from both sides."
+    solution_template: |
+      $x + {{b}} = {{target}}$
+      $x = {{target}} - {{b}}$
+      $x = {{final_answer}}$
+
+  - id: "linear-eq-one-step-mult"
+    subtopic: "one-step-equations"
+    question_type: "numeric"
+    difficulty: 1
+    tier: "both"
+    tags: ["algebraic-reasoning"]
+    prompt_template: "Solve ${{a}}x = {{target}}$"
+    param_schema:
+      a: { type: "int", min: 2, max: 10 }
+      x_answer: { type: "int", min: 1, max: 12 }
+      target: { type: "computed", formula: "a * x_answer" }
+    answer_formula: "x_answer"
+    answer_format: "integer"
+    hint_template: "Divide both sides by ${{a}}$."
+    solution_template: |
+      ${{a}}x = {{target}}$
+      $x = {{target}} \\div {{a}}$
+      $x = {{final_answer}}$
+
+  - id: "linear-eq-two-step"
+    subtopic: "two-step-equations"
+    question_type: "numeric"
+    difficulty: 2
+    tier: "both"
+    tags: ["algebraic-reasoning"]
+    prompt_template: "Solve ${{a}}x + {{b}} = {{target}}$"
+    param_schema:
+      a: { type: "int", min: 2, max: 8 }
+      x_answer: { type: "int", min: 1, max: 10 }
+      b: { type: "int", min: 1, max: 15 }
+      target: { type: "computed", formula: "a * x_answer + b" }
+    answer_formula: "x_answer"
+    answer_format: "integer"
+    hint_template: "First subtract ${{b}}$ from both sides, then divide by ${{a}}$."
+    solution_template: |
+      ${{a}}x + {{b}} = {{target}}$
+      Subtract ${{b}}$: ${{a}}x = {{target}} - {{b}} = {{target_minus_b}}$
+      Divide by ${{a}}$: $x = {{target_minus_b}} \\div {{a}} = {{final_answer}}$
+
+  - id: "linear-eq-two-step-subtract"
+    subtopic: "two-step-equations"
+    question_type: "numeric"
+    difficulty: 2
+    tier: "both"
+    tags: ["algebraic-reasoning"]
+    prompt_template: "Solve ${{a}}x - {{b}} = {{target}}$"
+    param_schema:
+      a: { type: "int", min: 2, max: 8 }
+      x_answer: { type: "int", min: 2, max: 12 }
+      b: { type: "int", min: 1, max: 15 }
+      target: { type: "computed", formula: "a * x_answer - b" }
+      constraints:
+        - "a * x_answer - b > 0"
+    answer_formula: "x_answer"
+    answer_format: "integer"
+    hint_template: "First add ${{b}}$ to both sides, then divide by ${{a}}$."
+    solution_template: |
+      ${{a}}x - {{b}} = {{target}}$
+      Add ${{b}}$: ${{a}}x = {{target}} + {{b}} = {{sum_tb}}$
+      Divide by ${{a}}$: $x = {{sum_tb}} \\div {{a}} = {{final_answer}}$
+
+  - id: "linear-eq-mcq"
+    subtopic: "one-step-equations"
+    question_type: "mcq"
+    difficulty: 1
+    tier: "both"
+    tags: ["algebraic-reasoning"]
+    prompt_template: "What is the value of $x$ if ${{a}}x = {{target}}$?"
+    param_schema:
+      a: { type: "int", min: 2, max: 12 }
+      x_answer: { type: "int", min: 2, max: 10 }
+      target: { type: "computed", formula: "a * x_answer" }
+    answer_formula: "x_answer"
+    answer_format: "integer"
+    distractor_config:
+      strategy: "common_mistakes"
+      distractors:
+        - formula: "a + x_answer"
+          label: "Added instead of divided"
+        - formula: "target - a"
+          label: "Subtracted instead of divided"
+        - formula: "x_answer + 1"
+          label: "Off by one"
+    hint_template: "Divide both sides by ${{a}}$."
+    solution_template: |
+      ${{a}}x = {{target}}$
+      $x = {{target}} \\div {{a}} = {{final_answer}}$
+
+  - id: "linear-eq-with-brackets"
+    subtopic: "equations-with-brackets"
+    question_type: "numeric"
+    difficulty: 3
+    tier: "both"
+    tags: ["algebraic-reasoning"]
+    prompt_template: "Solve ${{a}}(x + {{b}}) = {{target}}$"
+    param_schema:
+      a: { type: "int", min: 2, max: 6 }
+      x_answer: { type: "int", min: 1, max: 10 }
+      b: { type: "int", min: 1, max: 8 }
+      target: { type: "computed", formula: "a * (x_answer + b)" }
+    answer_formula: "x_answer"
+    answer_format: "integer"
+    hint_template: "First expand the bracket, or divide both sides by ${{a}}$."
+    solution_template: |
+      Method 1 — Divide first:
+      ${{a}}(x + {{b}}) = {{target}}$
+      $x + {{b}} = {{target}} \\div {{a}} = {{inner}}$
+      $x = {{inner}} - {{b}} = {{final_answer}}$
+
+  - id: "linear-eq-negative"
+    subtopic: "two-step-equations"
+    question_type: "numeric"
+    difficulty: 3
+    tier: "both"
+    tags: ["algebraic-reasoning"]
+    prompt_template: "Solve ${{a}}x + {{b}} = {{target}}$"
+    param_schema:
+      a: { type: "int", min: 2, max: 6 }
+      x_answer: { type: "int", min: -8, max: -1 }
+      b: { type: "int", min: 5, max: 20 }
+      target: { type: "computed", formula: "a * x_answer + b" }
+      constraints:
+        - "target >= 0"
+    answer_formula: "x_answer"
+    answer_format: "integer"
+    hint_template: "The answer can be negative! Subtract ${{b}}$, then divide."
+    solution_template: |
+      ${{a}}x + {{b}} = {{target}}$
+      ${{a}}x = {{target}} - {{b}} = {{target_minus_b}}$
+      $x = {{target_minus_b}} \\div {{a}} = {{final_answer}}$
